@@ -1,0 +1,237 @@
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ตะกร้าสินค้า</title>
+    <link rel="icon" type="image/png" href="BeeLogo.png" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sour+Gummy:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+
+    <script>
+        $(document).ready(function () {
+          // ฟังก์ชันคำนวณราคาทั้งหมด
+function calculatePrice() {
+  // ดึงจำนวนจานจากช่อง input และแปลงเป็นตัวเลข (ถ้าไม่กรอกให้เป็น 0)
+  var amount = parseInt($("#amount").val()) || 0;
+
+  // เช็คว่าเลือก "ใส่ไข่ดาว" หรือไม่
+  var isEgg = $("#checkDefault").is(":checked");
+
+  // คำนวณราคาต่อจาน (50 บาท + เพิ่ม 20 ถ้าใส่ไข่ดาว)
+  var oneDishPrice = 50 + (isEgg ? 20 : 0);
+
+  // คูณราคากับจำนวนจาน
+  var total = oneDishPrice * amount;
+
+  // แสดงผลราคาทั้งหมดในกล่องแสดงผล
+  $("#price").text("ราคารวม: " + total + " บาท");
+
+  // ส่งค่าราคากลับ (เผื่อใช้ตอนกดสั่งอาหาร)
+  return total;
+}
+
+// เรียกฟังก์ชันใหม่ทุกครั้งที่เปลี่ยนจำนวนจาน หรือ ติ๊กไข่ดาว
+$("#amount, #checkDefault").on("input change", function () {
+  calculatePrice();
+});
+          
+    $("#btnEnter").click(function () {
+      // ดึงข้อมูล
+      var menuName = $("#Mname").val() || "ข้าวผัดกะเพรา"; // หรือใส่ค่าคงที่
+      var amount = $("#amount").val();
+      var isEgg = $("#checkDefault").is(":checked");
+      var price = (50 + (isEgg ? 20 : 0)) * amount;
+      var detail = $("#Dname").val(); // ดึงข้อมูลรายละเอียดเพิ่มเติม
+
+
+      // เก็บข้อมูลไว้
+      localStorage.setItem("menu", menuName);
+      localStorage.setItem("amount", amount);
+      localStorage.setItem("totalPrice", price);
+      localStorage.setItem("detail", detail); // บันทึกลง localStorage
+
+      // ไปยังหน้าชำระเงิน
+      window.location.href = "pay.html";
+        });
+    });
+        
+      </script>
+      
+      
+
+      
+  </head>
+  <body>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- โหลดไลบรารี jQuery -->
+    <nav class="navbar navbar-expand-lg navbar-custom">
+      <div class="container">
+        
+          <img src="beelogo.png" alt="BEE Logo" width="30" height="30" class="d-inline-block align-text-top" />
+          <a class="navbar-brand" href="index.html">BEE FOOD
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div
+          class="collapse navbar-collapse justify-content-end"
+          id="navbarNav"
+        >
+          <ul class="navbar-nav">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">หน้าแรก</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="shop.html">สั่งอาหาร</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="about.html">เกี่ยวกับเรา</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#contact-section">ติดต่อเรา</a>
+            </li>
+            <form class="d-flex" role="search">
+              <input
+                class="form-control me-2"
+                type="search"
+                placeholder="Search"
+                aria-label="Search"
+              />
+              <button class="btn btn-outline-success" type="submit">
+                Search
+              </button>
+            </form>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <main>
+      <div class="container mt-5">
+
+        <div class="row">
+          <div class="col-12 col-md-6">
+            <img
+              src="https://img.wongnai.com/p/400x0/2020/03/29/e8011a3ca8a641bfbf2ef1a495f29b1d.jpg"
+              class="img-fluid"
+            />
+          </div>
+          <div class="col-12 col-md-6">
+            รายการอาหารที่เลือก
+            <hr />
+            Name MENU :
+            <div class="form-control bg-light">ข้าวผัดกะเพราหมู</div>
+            <br />รายละเอียดเพิ่มเติม :
+            <input
+              id="Dname"
+              type="text"
+              class="form-control -c"
+              placeholder="กรอกรายละเอียดเพิ่มเติม เช่น ไม่ใส่พริก"
+            />
+
+            <br />
+            <div class="accordion " id="accordionPanelsStayOpenExample">
+              <div class="accordion-item ">
+                <h2 class="accordion-header">
+                  <button
+                    class="accordion-button navbar-custom"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#panelsStayOpen-collapseOne"
+                    aria-expanded="true"
+                    aria-controls="panelsStayOpen-collapseOne"
+                  >
+                    พิเศษ
+                  </button>
+                </h2>
+                
+                <div
+                  id="panelsStayOpen-collapseOne"
+                  class="accordion-collapse collapse show"
+                >
+                  <div class="accordion-body">
+                    <div class="form-check">
+                      <input
+                        class="form-check-input " 
+                        type="checkbox"
+                        value=""
+                        id="checkDefault"
+                      />
+                      <label class="form-check-label" for="checkDefault">
+                        พิเศษ ใส่ไข่ดาว + 20 บาท
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <label for="amount" class="form-label">จำนวนจาน :</label>
+              <input type="number" id="amount" class="form-control" value="1" min="1" />
+              <div class="alert navbar-custom mt-3" id="price">
+                ราคารวม: 50 บาท
+              </div>
+                <br />
+              </div>
+              <input
+                class="btn btn-warning text-dark"
+                id="btnEnter"
+                type="button"
+                value="สั่งอาหาร 🐝"
+              />
+              <hr />
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+    <footer id="contact-section" class="bg-dark text-white py-2 mt-5">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-3 mb-4 text-center">
+            <h5 class="fw-bold">ติดตามเรา BEE FOOD ได้ที่</h5>
+            <div class="my-2">
+              <i class="bi bi-twitter fs-4 me-3">facebook : BEE FOOD</i>
+              <i class="bi bi-facebook fs-4">Instagram BEE : FOOD</i>
+            </div>
+          </div>
+          <div class="col-md-3">
+            <h6 class="fw-bold">บริการ</h6>
+            <ul class="list-unstyled">
+              <li>สั่งซื้ออาหาร</li>
+            </ul>
+          </div>
+          <div class="col-md-3">
+            <h6 class="fw-bold">พาร์ทเนอร์</h6>
+            <ul class="list-unstyled">
+              <li>ร้านอาหาร</li>
+              <li>ร่วมเป็นพันธมิตร</li>
+            </ul>
+          </div>
+          <div class="col-md-3">
+            <h6 class="fw-bold">ศูนย์ช่วยเหลือ</h6>
+            <ul class="list-unstyled">
+              <li>คำถามยอดนิยม</li>
+              <li>วิธีสั่งซื้อ</li>
+              <li>เมสเซนเจอร์</li>
+              <li>สั่งซื้อสินค้า</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
